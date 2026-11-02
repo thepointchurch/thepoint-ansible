@@ -42,7 +42,7 @@
       thepoint_website_media_bucket: thepoint-media
       thepoint_website_backup_bucket: thepoint-backup
       thepoint_website_log_group: "{{ cw_group_prod }}"
-      thepoint_website_email_backend: django_amazon_ses.EmailBackend
+      thepoint_website_email_backend: django_ses.SESBackend
 
     - docker_nginx_instance:
       role: docker_nginx

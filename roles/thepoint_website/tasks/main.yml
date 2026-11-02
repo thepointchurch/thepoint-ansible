@@ -163,6 +163,9 @@
             DJANGO_SETTINGS_MODULE: "{{ thepoint_website_settings }}"
             SECRET_KEY_FILE: /run/secrets/secret_key
             GUNICORN_CMD_ARGS: "--workers={{ thepoint_website_workers }} --threads={{ thepoint_website_threads }}"
+            UWSGI_PROCESSES: "{{ thepoint_website_workers }}"
+            UWSGI_THREADS: "{{ thepoint_website_threads }}"
+            UWSGI_QUEUE: 1024
             DATABASE_URL_FILE: /run/secrets/db_url
             DEBUG: "{% if thepoint_website_debug %}on{% endif %}"
             CACHE_URL: "{{ thepoint_website_cache_url }}"
